@@ -32,26 +32,6 @@ operations, agents watch three layers (the floor, the environments and the workl
 in the right one and fix it within the contract. Agents never change the guardrails: they propose changes
 with evidence, and people decide.
 
-The site is static: nine pages, one stylesheet, one script. Together they cover:
-
-- the working definition and what the term does not mean
-- what a software factory is, from thirteen of its own sources, and why it needs an infrastructure factory
-- the infrastructure factory at a glance: where it sits, what it is built from, what it solves and how agents work on it
-- what an infrastructure factory is: the definition taken apart, the parts it is made of, what it is not, the line and its loop, a ladder from ticket desk to factory, and a test for whether you have one
-- a resolver agent that turns a purpose into the right catalog option, and operations as AIOps on three layers: the floor, the environment and the workload
-- how the software, AI and infrastructure factories share a floor without sharing a product
-- how a well-built internal developer platform becomes an infrastructure factory, with agents in front and behind and the guardrails kept out of their reach
-- a live two-lane queue model of the thesis
-- the evidence that the bottleneck moved from code to delivery (Google, Uber, Faros AI, CircleCI, GKE)
-- the symmetry between the software factory and the infrastructure factory
-- why the hard part is ownership rather than Terraform, and why it is hard right now
-- one production line, end to end, built from open source building blocks
-- why a cloud Infrastructure Factory is the easy case: NIST's five cloud characteristics as the yardstick, what changes on the line off the cloud, and four terrains (hyperscaler, virtualization estates, bare metal and edge, sovereign and regulated)
-- six metrics, the DORA equivalents for environments, with a Little's law calculator, plus three for the resolver and the operations layers
-- a short manifesto and the twelve factors of an Infrastructure Factory
-- the caveats on every figure
-- five numbered diagrams (D1 to D5) and three more figures, each with a PNG export for slides and articles
-
 ## Pages
 
 | Route | Job |
