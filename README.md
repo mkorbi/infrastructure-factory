@@ -21,18 +21,24 @@ a cost center. The human decisions that used to live in tickets, such as cost ce
 data classification and on-call owner, are encoded once as defaults, delegations and policies, so a
 request from an agent at any hour is served without a person in the path.
 
-It is not an AI factory in NVIDIA's sense, not an account vending machine on its own, not a developer
-portal and not an IaC generator. Each of those is at most one part of it.
+It sits between the software factory and every kind of infrastructure: the AI factory's accelerated
+compute, the cloud and the classic on-prem estate. It is not an AI factory in NVIDIA's sense, not an
+account vending machine on its own, not a developer portal and not an IaC generator. Each of those is at
+most one part of it.
 
-The page covers the definition in detail, the evidence that the bottleneck moved from code to delivery,
-the symmetry with the software factory, why the hard part is ownership rather than Terraform, one production line built from open source building blocks,
-why a cloud factory is the easy case, six metrics, and twelve factors.
+Agents work at both ends of it. At the front door, a resolver agent turns a purpose ("validate this pull
+request against production-like data") into the right catalog option, and the policy engine decides. In
+operations, agents watch three layers (the floor, the environments and the workloads), place each fault
+in the right one and fix it within the contract. Agents never change the guardrails: they propose changes
+with evidence, and people decide.
 
 The site is static: nine pages, one stylesheet, one script. Together they cover:
 
 - the working definition and what the term does not mean
 - what a software factory is, from thirteen of its own sources, and why it needs an infrastructure factory
+- the infrastructure factory at a glance: where it sits, what it is built from, what it solves and how agents work on it
 - what an infrastructure factory is: the definition taken apart, the parts it is made of, what it is not, the line and its loop, a ladder from ticket desk to factory, and a test for whether you have one
+- a resolver agent that turns a purpose into the right catalog option, and operations as AIOps on three layers: the floor, the environment and the workload
 - how the software, AI and infrastructure factories share a floor without sharing a product
 - how a well-built internal developer platform becomes an infrastructure factory, with agents in front and behind and the guardrails kept out of their reach
 - a live two-lane queue model of the thesis
@@ -41,7 +47,7 @@ The site is static: nine pages, one stylesheet, one script. Together they cover:
 - why the hard part is ownership rather than Terraform, and why it is hard right now
 - one production line, end to end, built from open source building blocks
 - why a cloud Infrastructure Factory is the easy case: NIST's five cloud characteristics as the yardstick, what changes on the line off the cloud, and four terrains (hyperscaler, virtualization estates, bare metal and edge, sovereign and regulated)
-- six metrics, the DORA equivalents for environments, with a Little's law calculator
+- six metrics, the DORA equivalents for environments, with a Little's law calculator, plus three for the resolver and the operations layers
 - a short manifesto and the twelve factors of an Infrastructure Factory
 - the caveats on every figure
 - five numbered diagrams (D1 to D5) and three more figures, each with a PNG export for slides and articles
@@ -50,15 +56,15 @@ The site is static: nine pages, one stylesheet, one script. Together they cover:
 
 | Route | Job |
 |---|---|
-| `/` | The pitch: definition, the shift in three numbers, the three roles of infrastructure, the overlap with NVIDIA's AI factory, the five-line test, where to start |
+| `/` | The pitch: definition, the factory at a glance (D5), the shift in three numbers, the three roles of infrastructure, the factory between the software factory and every kind of infrastructure (D4), the five-line test, where to start |
 | `/software-factory/` | What a software factory is (a consensus definition from thirteen sources), its loop, the floor it runs on, the gap, and why it needs an infrastructure factory |
-| `/infrastructure-factory/` | The definition taken apart, components, what it is not, the seven-station line, the loop, the workers, the twelve factors, the checklist, the maturity ladder, where to start |
+| `/infrastructure-factory/` | The definition taken apart, components, what it is not, the seven-station line with the resolver at station two, the loop, operations and AIOps on three layers, the workers, the twelve factors, the checklist, the maturity ladder, where to start |
 | `/three-factories/` | Software, AI and infrastructure factories: three products, the shared floor, capabilities and owners, the glue |
 | `/platform-engineering/` | From internal developer platform to infrastructure factory: the method, the starting point, three additions, guardrails agents cannot change, agent proposals, the path |
-| `/evidence/` | The full live model, the figures and charts, the four pressures, the terrain analysis |
-| `/metrics/` | Six metrics with their software-side counterparts, Little's law, outcomes not tokens |
+| `/evidence/` | Code got cheap, environments did not: the full live model, the figures and charts, the four pressures, the terrain analysis |
+| `/metrics/` | Six metrics with their software-side counterparts, Little's law, three metrics for the resolver and the operations layers, outcomes not tokens |
 | `/sources/` | Every figure, numbered; caveats |
-| `/presentations/` | Talks as reveal.js decks, presentable from the browser with speaker notes and a timer, each also as a PDF; the keys; how to add a deck |
+| `/presentations/` | Talks as reveal.js decks, presentable from the browser with speaker notes and a timer, each also as a PDF, including talks given from slides made elsewhere; the keys; how to add a deck |
 | `/about/` | Status and changelog, contribute, cite, diagrams |
 
 Old single-page anchors such as `/#factors` redirect to the new pages.
@@ -67,7 +73,7 @@ Old single-page anchors such as `/#factors` redirect to the new pages.
 
 | Path | Purpose |
 |---|---|
-| `index.html`, `<slug>/index.html` | The ten pages. The header (wordmark, Discuss and GitHub buttons, theme switch, and the pages as a floating rail from 1280px or a drop-down below), footer and head block are duplicated on every page and must stay identical |
+| `index.html`, `<slug>/index.html` | The nine pages. The header (wordmark, Discuss and GitHub buttons, theme switch, and the pages as a floating rail from 1280px or a drop-down below), footer and head block are duplicated on every page and must stay identical |
 | `assets/site.css` | Styles, light and dark, driven by design tokens on `:root` |
 | `assets/site.js` | Old-anchor redirects, theme switch, menu, tooltips, the calculator and the queue model |
 | `assets/img/*.png` | 2x PNG exports of every diagram, linked from each figure and from `/about/#diagrams` |
@@ -136,6 +142,8 @@ Speaker notes, shown in the speaker view.
 
 Slides are separated by a line with `---`, vertical slides by a line with `--`, each surrounded by blank lines. Images live in the deck's folder and are referenced relatively; the site's diagrams are at `../../assets/img/`. `title`, `date` and `author` are required. `subtitle`, `event`, `duration`, `description`, `theme` (`light` or `dark`), `pdf: false`, `draft: true` (built, not listed) and `order` (sorts decks that share a date) are optional. The theme adds `class="title"` and `class="statement"` slides and the helpers `.eyebrow`, `.src`, `.stats`, `.cols`, `.steps` and `.ladder`; the decks in the repository use most of them. Site rules apply: every figure names its source, no em dashes.
 
+A talk given from slides made elsewhere, such as a conference template, can be added from its PDF. Render each page to `presentations/<slug>/slides/01.jpg`, `02.jpg` and so on at 1920x1080, make every slide a full-bleed background (`<!-- .slide: data-background-image="slides/01.jpg" data-background-size="contain" data-background-color="#000000" -->`, slides separated by `---`), and save the original as `presentations/<slug>/<slug>.pdf`. After the first build, set the deck's `pdfHash` in `decks.json` to its `pageHash`, so the pipeline keeps the original PDF instead of exporting the slide images again. `presentations/future-of-platform-engineering/` is built this way. Such a deck has no speaker notes and its text is not selectable.
+
 Build locally and commit the result:
 
 ```sh
@@ -155,7 +163,7 @@ GitHub Pages serves it as is: Settings, Pages, deploy from a branch, pick `main`
 
 ## Content
 
-Every figure and quote on the page is attributed in its Sources section, together with the caveats that
+Every figure and quote on the site is attributed on the Sources page, together with the caveats that
 apply to self-reported numbers. Links are deliberately omitted until each source has been re-verified.
 
 ## Contributing
