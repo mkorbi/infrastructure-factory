@@ -9,12 +9,10 @@
     numbers: "/evidence/#evidence", evidence: "/evidence/#evidence",
     symmetry: "/software-factory/#symmetry",
     challenge: "/evidence/#why-now", "why-now": "/evidence/#why-now",
-    lineage: "/lineage/",
     line: "/infrastructure-factory/#the-line", "the-line": "/infrastructure-factory/#the-line",
     terrain: "/evidence/#terrain",
     metrics: "/metrics/",
     factors: "/infrastructure-factory/#factors",
-    "prior-art": "/lineage/#prior-art",
     sources: "/sources/"
   };
   var path = location.pathname;

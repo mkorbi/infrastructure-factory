@@ -40,9 +40,9 @@
           <li><a href="/software-factory/">Software factory</a></li>
           <li><a href="/infrastructure-factory/" aria-current="page">Infrastructure factory</a></li>
           <li><a href="/three-factories/">Three factories</a></li>
+          <li><a href="/platform-engineering/">Platform engineering</a></li>
           <li><a href="/evidence/">Evidence</a></li>
           <li><a href="/metrics/">Metrics</a></li>
-          <li><a href="/lineage/">Lineage</a></li>
           <li><a href="/sources/">Sources</a></li>
           <li><a href="/presentations/">Presentations</a></li>
           <li><a href="/about/">About</a></li>
@@ -77,7 +77,7 @@
     </blockquote>
     <ol class="annos">
       <li><span class="n">1</span><div><h4>Platform</h4><p>A production system that a team runs as a product, with customers, a backlog and a service level. Not a project, not a folder of modules, not a committee of approvers. Its operators build the line.</p></div></li>
-      <li><span class="n">2</span><div><h4>Intents</h4><p>A request that says what the environment is for, who owns it, what data it touches and how long it lives. The factory translates the intent into resources. The requester never has to.</p></div></li>
+      <li><span class="n">2</span><div><h4>Intents</h4><p>A request that says what the environment is for, who owns it, what data it touches and how long it lives. The factory translates the intent into resources. The requester never has to. A software factory may send no more than the purpose of its work; a resolver agent at the front door picks the catalog option that serves it.</p></div></li>
       <li><span class="n">3</span><div><h4>Humans or agents</h4><p>The same contract serves a developer in a portal, a delivery pipeline, an operations agent remediating an incident, and a coding agent validating a change in the middle of the night. If an agent cannot use it unaided, it is a portal, not a factory.</p></div></li>
       <li><span class="n">4</span><div><h4>Compliant, owned, observable, cost-attributed</h4><p>Four properties present on arrival, never added later. Compliant: every policy evaluated, every decision recorded. Owned: a cost center, a compliance owner and an on-call owner that resolve to real people. Observable: telemetry flowing before the first request arrives. Cost-attributed: every euro lands on the owner's line.</p></div></li>
       <li><span class="n">5</span><div><h4>Environments</h4><p>The factory's unit of product: a bounded set of resources with a name, an owner, a lifetime, a data classification, a network position, an identity, telemetry and a cost line. An account, a namespace, a cluster, a sandbox or a set of managed services can each be an environment. A virtual machine is a part.</p></div></li>
@@ -141,12 +141,12 @@
 
     <ol class="line">
       <li class="station">
-        <div class="what"><h3>Intent arrives</h3><p>The agent calls a tool exposed over MCP or a plain API: an environment for the service <code>orders-api</code>, with Postgres, a public endpoint, classification derived from its data sources, for 48 hours. A human in a portal sends the same request through a form. Nobody writes Terraform here.</p></div>
+        <div class="what"><h3>Intent arrives</h3><p>The agent calls a tool exposed over MCP or a plain API: an environment for the service <code>orders-api</code>, with Postgres, a public endpoint, classification derived from its data sources, for 48 hours. A human in a portal sends the same request through a form. Often the software factory states only its purpose: validate pull request 482 of <code>orders-api</code> against production-like data. Nobody writes Terraform here.</p></div>
         <div class="moves"><span class="k">What moves to the next station</span><p>A structured intent, as YAML or JSON, validated against a published schema.</p><span class="k">Building blocks</span><ul class="chips"><li>MCP tool server</li><li class="cncf">Backstage</li><li>Portal or CLI</li></ul></div>
       </li>
       <li class="station">
-        <div class="what"><h3>Golden-path contract</h3><p>The intent resolves to a published abstraction: a Kratix Promise or a Crossplane Composition. The contract is versioned and machine-readable. It lists what the requester may choose and what the platform decides, which is exactly the information an agent needs to ask for something fulfillable the first time. One Kratix customer put it plainly: "instead of letting AI freestyle infrastructure code, you give it structured abstractions to work with."<a class="cite" href="/sources/#s15"><sup>15</sup></a></p></div>
-        <div class="moves"><span class="k">What moves to the next station</span><p>A claim against a named contract version.</p><span class="k">Building blocks</span><ul class="chips"><li class="cncf">Crossplane</li><li>Kratix</li><li class="cncf">Backstage software templates</li></ul></div>
+        <div class="what"><h3>Resolve to a golden-path contract</h3><p>The intent resolves to a published abstraction: a Kratix Promise or a Crossplane Composition. When the requester already names a contract, this is a lookup. When it sends only a purpose, a resolver agent reads the contract registry, the service's catalog record, the inventory and the work item, and picks the option and its parameters. It chooses from the catalog and never composes infrastructure of its own, so what it hands on is an ordinary claim, and the pre-check that follows stays deterministic. Its reasoning goes into the evidence. An ambiguous intent goes back to the requesting agent as a question; an intent no option serves becomes a catalog gap on the platform team's backlog. The contract is versioned and machine-readable. It lists what the requester may choose and what the platform decides, which is exactly the information an agent needs to ask for something fulfillable the first time. One Kratix customer put it plainly: "instead of letting AI freestyle infrastructure code, you give it structured abstractions to work with."<a class="cite" href="/sources/#s15"><sup>15</sup></a></p></div>
+        <div class="moves"><span class="k">What moves to the next station</span><p>A claim against a named contract version, with the resolver's reasoning when it chose.</p><span class="k">Building blocks</span><ul class="chips"><li class="cncf">Crossplane</li><li>Kratix</li><li class="cncf">Backstage software templates</li><li>Resolver agent</li></ul></div>
       </li>
       <li class="station">
         <div class="what"><h3>A policy pre-check the agent can read</h3><p>OPA or Kyverno evaluates the claim before anything is created and returns allow or deny with a reason the agent can act on. Defaults fill the fields the agent cannot sign: the cost center from the owning team's catalog record, the compliance owner by delegation, the classification from the declared data. A denial is a usable answer, and never a ticket.</p></div>
@@ -237,13 +237,26 @@
       <p>There is no separate operations department behind the line. Every operational event is a signal from station eight, and every response is an intent that goes through the same contract, policy and evidence path as a new environment. That makes operations the place where agents do the most work: the events are frequent, the fixes are mostly known, and the contract says what a correct state looks like.</p>
     </div>
     <ul class="seams">
-      <li><span class="name">Triage agent</span><span class="detail">Reads the alert, compares the environment against its contract and decides on which side of the boundary the problem sits: the factory's or the workload's. Routes it to the owner from the catalog with the evidence attached.</span></li>
+      <li><span class="name">Triage agent</span><span class="detail">Reads the alert, correlates it across the three layers below, compares the environment against its contract and decides in which layer the problem sits: the floor, the environment or the workload. The layer names the owner; the triage agent routes it there from the catalog with the evidence attached.</span></li>
       <li><span class="name">Remediation agent</span><span class="detail">Raises the fix for a known failure or a drift as a pull request on the infrastructure line. The policy engine decides whether it may apply on its own or needs the owner.</span></li>
       <li><span class="name">Rollout agent</span><span class="detail">Moves environments to a new contract version: OS and cluster upgrades, certificate rotation, CVE fixes. Canary first, then waves inside the maintenance windows the contract names, and a rollback when a health check fails.</span></li>
       <li><span class="name">Cost agent</span><span class="detail">Watches spend against the budget ceiling, right-sizes idle capacity and asks the owner before anything is throttled.</span></li>
       <li><span class="name">Steward agent</span><span class="detail">Finds orphans and environments near expiry, asks owners, and hands renewals and reclaims to the engine.</span></li>
     </ul>
     <p>The rule is the same as on the line: agents propose and execute within the contract, engines decide, people decide once. A human approves only where the contract says so: a change to production outside its window, a blast radius above a threshold, or a fix the contract does not describe.</p>
+    <h3 id="layers" style="margin-top:2.5rem">AIOps on three layers</h3>
+    <p class="measure">AIOps has promised for a decade to correlate signals across layers and find the cause. It rarely delivered, because the tools could see metrics and logs but not topology and ownership: which workload runs in which environment, on which part of the floor, owned by whom. The factory has both by construction. The catalog knows every owner, the contract states what a correct environment looks like, and the evidence store records how each one was built. That turns AIOps from guessing at correlation into reading a map, and the layer a signal belongs to decides who acts on it.</p>
+    <div class="table-wrap stack">
+      <table>
+        <thead><tr><th scope="col">Layer</th><th scope="col">What it watches</th><th scope="col">Who owns it</th><th scope="col">Where findings go</th></tr></thead>
+        <tbody>
+          <tr><td>Infrastructure, the floor</td><td data-label="What it watches">Nodes, clusters, network, GPU capacity, warm pools, and the factory's own stations: front door, gate, vending lines.</td><td data-label="Who owns it">The platform team.</td><td data-label="Where findings go">The factory's own on-call and backlog. Capacity trends feed the inventory and its fill rate.</td></tr>
+          <tr><td>Environment, the product</td><td data-label="What it watches">Conformance to the contract: drift, expiry, cost against budget, outdated contract versions, CVEs, certificates, policy changes.</td><td data-label="Who owns it">The factory, as far as the contract promises.</td><td data-label="Where findings go">New intents through the line, under the same policy and evidence path. The remediation, rollout, cost and steward agents work here.</td></tr>
+          <tr><td>Application, the workload</td><td data-label="What it watches">Errors, latency and saturation of the service, regressions after a deploy.</td><td data-label="Who owns it">The workload's on-call owner from the catalog.</td><td data-label="Where findings go">The software factory's signals, as a bug or an incident with the environment's evidence attached. The infrastructure factory does not fix application code.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="measure">The application layer is where the two factories close their loop. A regression found in production becomes the software factory's next signal; the fix it ships may need a new environment, which comes back as an intent. A finding that crosses layers, such as latency caused by a saturated node pool, is routed to the lowest layer that explains it, and every owner above it is notified rather than paged.</p>
     <div class="two-col">
       <div>
         <h3>Who operates the factory itself</h3>
@@ -272,7 +285,7 @@
       <h2>Who does what</h2>
     </div>
     <div class="adds">
-      <div><h3>Agents</h3><p>Raise and execute Terraform pull requests, remediations, rollouts and CVE fixes, and triage what the running environments report, within the contract and under a scoped identity. <a href="#operations">Most of operations is theirs.</a></p></div>
+      <div><h3>Agents</h3><p>Resolve a purpose into the right catalog option, raise and execute Terraform pull requests, remediations, rollouts and CVE fixes, and triage what the floor, the environments and the workloads report, within the contract and under a scoped identity. <a href="#operations">Most of operations is theirs.</a></p></div>
       <div><h3>Humans</h3><p>Sign ownership once, through contracts and defaults, and approve at the few defined checkpoints: a renewal above a threshold, a classification the contract does not cover.</p></div>
       <div><h3>Platform engineers</h3><p>Build the factory: the contracts, the policies, the vending lines and the inventory. They do not fulfil requests, and they are on call for the factory itself. <a href="/three-factories/#glue">How platform engineering holds the three factories together.</a></p></div>
     </div>

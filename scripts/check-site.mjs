@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'http://infrastructure-factory.local';
-const PAGES = ['/', '/software-factory/', '/infrastructure-factory/', '/three-factories/', '/evidence/', '/metrics/', '/lineage/', '/sources/', '/presentations/', '/about/'];
+const PAGES = ['/', '/software-factory/', '/infrastructure-factory/', '/three-factories/', '/platform-engineering/', '/evidence/', '/metrics/', '/sources/', '/presentations/', '/about/'];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml' };
 const results = [];
 const ok = (name, pass, detail) => { results.push({ name, pass, detail }); console.log((pass ? 'PASS ' : 'FAIL ') + name + (detail ? ': ' + detail : '')); };
@@ -129,7 +129,7 @@ for (const w of [360, 400, 760, 1100, 1280]) {
 {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, ignoreHTTPSErrors: true }); await serve(ctx);
   const page = await ctx.newPage();
-  const map = { what: '/infrastructure-factory/#definition', 'what-it-is': '/infrastructure-factory/#definition', numbers: '/evidence/#evidence', evidence: '/evidence/#evidence', symmetry: '/software-factory/#symmetry', challenge: '/evidence/#why-now', 'why-now': '/evidence/#why-now', lineage: '/lineage/', line: '/infrastructure-factory/#the-line', 'the-line': '/infrastructure-factory/#the-line', terrain: '/evidence/#terrain', metrics: '/metrics/', factors: '/infrastructure-factory/#factors', 'prior-art': '/lineage/#prior-art', sources: '/sources/' };
+  const map = { what: '/infrastructure-factory/#definition', 'what-it-is': '/infrastructure-factory/#definition', numbers: '/evidence/#evidence', evidence: '/evidence/#evidence', symmetry: '/software-factory/#symmetry', challenge: '/evidence/#why-now', 'why-now': '/evidence/#why-now', line: '/infrastructure-factory/#the-line', 'the-line': '/infrastructure-factory/#the-line', terrain: '/evidence/#terrain', metrics: '/metrics/', factors: '/infrastructure-factory/#factors', sources: '/sources/' };
   const bad = [];
   for (const [h, target] of Object.entries(map)) {
     await page.goto(ORIGIN + '/#' + h, { waitUntil: 'load' }); await page.waitForTimeout(200);
@@ -162,7 +162,7 @@ for (const w of [360, 400, 760, 1100, 1280]) {
     const r = await page.evaluate(() => ({ h1: document.querySelectorAll('h1').length, menu: !!document.querySelector('label.menu-btn') }));
     if (r.h1 !== 1 || !r.menu) { fine = false; detail.push(p); }
   }
-  await page.goto(ORIGIN + '/lineage/', { waitUntil: 'load' });
+  await page.goto(ORIGIN + '/about/', { waitUntil: 'load' });
   const before = await page.evaluate(() => getComputedStyle(document.querySelector('.nav-links')).display);
   await page.click('label.menu-btn');
   const after = await page.evaluate(() => getComputedStyle(document.querySelector('.nav-links')).display);

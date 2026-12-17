@@ -40,9 +40,9 @@
           <li><a href="/software-factory/">Software factory</a></li>
           <li><a href="/infrastructure-factory/">Infrastructure factory</a></li>
           <li><a href="/three-factories/">Three factories</a></li>
+          <li><a href="/platform-engineering/">Platform engineering</a></li>
           <li><a href="/evidence/">Evidence</a></li>
           <li><a href="/metrics/" aria-current="page">Metrics</a></li>
-          <li><a href="/lineage/">Lineage</a></li>
           <li><a href="/sources/">Sources</a></li>
           <li><a href="/presentations/">Presentations</a></li>
           <li><a href="/about/">About</a></li>
@@ -98,6 +98,21 @@
   </div>
 </section>
 
+<section class="section" id="agent-metrics">
+  <div class="frame">
+    <div class="section-head">
+      <p class="eyebrow">Agents and operations</p>
+      <h2>Measure the resolver and the layers</h2>
+      <p>Once an agent picks the catalog option and agents triage across three layers, three more numbers tell whether they do it well.</p>
+    </div>
+    <div class="metrics">
+      <div class="metric"><span class="mpair">Counterpart: first-pass CI success</span><span class="mname">First-time-right resolution rate</span><span class="mdef">Share of purpose-only intents the resolver turns into a claim that passes the pre-check and is not changed or replaced by the requester afterwards.</span><span class="mwhy"><b>Read it carefully:</b> a low rate is more often an unclear catalog than a weak agent.</span></div>
+      <div class="metric"><span class="mpair">Counterpart: unplanned work</span><span class="mname">Catalog gap rate</span><span class="mdef">Share of intents no catalog option serves, grouped by what was asked for.</span><span class="mwhy"><b>Why it matters:</b> it is the platform team's demand signal. The groups are the next contracts to build.</span></div>
+      <div class="metric"><span class="mpair">Counterpart: time to restore service</span><span class="mname">Misrouted incident rate</span><span class="mdef">Share of incidents the triage agent assigned to the wrong layer, and so to the wrong owner, measured at the post-incident review.</span><span class="mwhy"><b>Why it matters:</b> every misroute pages someone who cannot fix the problem, and the time lost is restoration time.</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="outcomes">
   <div class="frame">
     <div class="section-head">
@@ -117,7 +132,7 @@
 <nav class="prevnext" aria-label="Previous and next page">
   <div class="frame">
     <a class="prev" href="/evidence/"><span class="k">Previous</span><span class="t">Evidence</span></a>
-    <a class="next" href="/lineage/"><span class="k">Next</span><span class="t">Lineage</span></a>
+    <a class="next" href="/sources/"><span class="k">Next</span><span class="t">Sources</span></a>
   </div>
 </nav>
 <footer class="site-footer">
