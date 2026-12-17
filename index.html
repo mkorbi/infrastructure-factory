@@ -40,9 +40,9 @@
           <li><a href="/software-factory/">Software factory</a></li>
           <li><a href="/infrastructure-factory/">Infrastructure factory</a></li>
           <li><a href="/three-factories/">Three factories</a></li>
+          <li><a href="/platform-engineering/">Platform engineering</a></li>
           <li><a href="/evidence/">Evidence</a></li>
           <li><a href="/metrics/">Metrics</a></li>
-          <li><a href="/lineage/">Lineage</a></li>
           <li><a href="/sources/">Sources</a></li>
           <li><a href="/presentations/">Presentations</a></li>
           <li><a href="/about/">About</a></li>
@@ -57,7 +57,7 @@
 </header>
 <main id="main">
 <header class="hero frame" id="top">
-  <p class="eyebrow">Platform engineering in the agentic era · <em>Working concept</em> · October 2026 · Max Körbächer</p>
+  <p class="eyebrow">Platform engineering in the agentic era · <em>Working concept</em> · Max Körbächer</p>
   <div class="title-row"><svg class="hero-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Infrastructure Factory mark: a loop carrying two units of work, standing on a three-step floor"><rect x="14" y="44" width="36" height="6" rx="1.5" fill="var(--accent)" fill-opacity="1.0"/><rect x="10" y="52" width="44" height="5" rx="1.5" fill="var(--accent)" fill-opacity="0.7"/><rect x="6" y="59" width="52" height="4" rx="1.5" fill="var(--accent)" fill-opacity="0.45"/><path d="M42.4,33.4 A14,14 0 1 1 42.4,14.6" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><polygon points="38.2,16.5 44.7,10.6 46.6,19.2" fill="currentColor"/><rect x="16.7" y="27.8" width="6.4" height="6.4" rx="1" transform="rotate(240 19.9 31)" fill="var(--blue)"/><rect x="16.1" y="14.9" width="6.4" height="6.4" rx="1" transform="rotate(295 19.3 18.1)" fill="var(--blue)"/></svg><h1>The Infrastructure Factory</h1></div>
   <p class="tagline">Everyone is building software factories. Nobody has built the thing they run on.</p>
   <blockquote class="definition" id="definition" data-cite="Körbächer, M. (2026). The Infrastructure Factory. https://infrastructure-factory.com/">
@@ -69,6 +69,99 @@
     <a class="btn" href="/software-factory/">Why software factories need one</a>
   </div>
 </header>
+
+<section class="section" id="example">
+  <div class="frame">
+    <div class="section-head">
+      <p class="eyebrow">In one picture</p>
+      <h2>The infrastructure factory at a glance</h2>
+      <p>Where it sits, what it is built from, what it solves, and how agents work on it.</p>
+    </div>
+    <!-- D5 -->
+    <figure class="fig dg-fig" data-png="d5-factory-at-work">
+      <div class="diagram-wrap"><svg class="dg" viewBox="0 0 760 560" role="img" aria-label="Diagram: the infrastructure factory at work. At the top, a coding agent in the software factory sends an intent stated as a purpose; next to it, people write the rules and receive proposals. Inside the infrastructure factory, the intent passes six stations: the front door over MCP, API or portal; the resolver agent; the policy pre-check; the vending lines; attach identity, telemetry and cost; and hand over with evidence and a lifetime. The stations are built on a contract registry, a catalog of owners, policies and defaults, inventory, identity, and a meter and evidence store. Operations agents for triage, remediation, rollout, cost and stewardship watch the floor, the environments and the workloads, and every finding re-enters at the front door as an intent. Below the factory sit the AI factory, cloud and on-prem infrastructure.">
+  <defs>
+    <marker id="ah5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 Z"></path></marker>
+    <marker id="ah5-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow hi" d="M0,0 L10,5 L0,10 Z"></path></marker>
+  </defs>
+  <text x="16" y="22" class="t13">Where the infrastructure factory sits, and who works on it</text>
+  <rect x="16" y="40" width="440" height="60" rx="8" class="box"></rect>
+  <text x="32" y="64" class="t13">Software factory</text>
+  <text x="32" y="84" class="t11 muted">coding agents, pipelines and people asking for environments</text>
+  <rect x="472" y="40" width="272" height="60" rx="8" class="box"></rect>
+  <text x="488" y="64" class="t13">People</text>
+  <text x="488" y="84" class="t11 muted">write contracts and policies, decide once</text>
+  <line x1="86" y1="102" x2="86" y2="178" class="ln hi" marker-end="url(#ah5-hi)"></line>
+  <text x="94" y="125" class="t11">intent, stated as a purpose</text>
+  <line x1="380" y1="138" x2="380" y2="102" class="ln" marker-end="url(#ah5)"></line>
+  <text x="388" y="125" class="t11">environment, owner, evidence</text>
+  <line x1="600" y1="102" x2="600" y2="138" class="ln" marker-end="url(#ah5)"></line>
+  <text x="592" y="125" class="t11" text-anchor="end">rules</text>
+  <line x1="680" y1="138" x2="680" y2="102" class="ln" stroke-dasharray="4 3" marker-end="url(#ah5)"></line>
+  <text x="688" y="125" class="t11">proposals</text>
+  <rect x="16" y="140" width="728" height="282" rx="8" class="hi"></rect>
+  <text x="728" y="164" class="t13" text-anchor="end">Infrastructure factory</text>
+  <rect x="32" y="180" width="108" height="56" rx="6" class="box"></rect>
+  <text x="44" y="203" class="t12">Front door</text><text x="44" y="222" class="t11 muted">MCP, API, portal</text>
+  <rect x="150" y="180" width="108" height="56" rx="6" class="hi2"></rect>
+  <text x="162" y="203" class="t12">Resolve</text><text x="162" y="222" class="t11 muted">resolver agent</text>
+  <rect x="268" y="180" width="108" height="56" rx="6" class="box"></rect>
+  <text x="280" y="203" class="t12">Pre-check</text><text x="280" y="222" class="t11 muted">policy engine</text>
+  <rect x="386" y="180" width="108" height="56" rx="6" class="box"></rect>
+  <text x="398" y="203" class="t12">Vend</text><text x="398" y="222" class="t11 muted">vending lines</text>
+  <rect x="504" y="180" width="108" height="56" rx="6" class="box"></rect>
+  <text x="516" y="203" class="t12">Attach</text><text x="516" y="222" class="t11 muted">identity, cost</text>
+  <rect x="622" y="180" width="108" height="56" rx="6" class="box"></rect>
+  <text x="634" y="203" class="t12">Hand over</text><text x="634" y="222" class="t11 muted">evidence, TTL</text>
+  <line x1="140" y1="208" x2="149" y2="208" class="ln" marker-end="url(#ah5)"></line>
+  <line x1="258" y1="208" x2="267" y2="208" class="ln" marker-end="url(#ah5)"></line>
+  <line x1="376" y1="208" x2="385" y2="208" class="ln" marker-end="url(#ah5)"></line>
+  <line x1="494" y1="208" x2="503" y2="208" class="ln" marker-end="url(#ah5)"></line>
+  <line x1="612" y1="208" x2="621" y2="208" class="ln" marker-end="url(#ah5)"></line>
+  <rect x="32" y="250" width="698" height="54" rx="6" class="band"></rect>
+  <text x="48" y="272" class="t11 tb muted">Built on</text>
+  <text x="48" y="292" class="t11">contract registry · catalog of owners · policies and defaults · inventory · identity · meter and evidence store</text>
+  <rect x="32" y="318" width="698" height="90" rx="6" class="hi2"></rect>
+  <text x="48" y="342" class="t13">Operations agents</text>
+  <text x="48" y="362" class="t11">triage · remediation · rollout · cost · steward</text>
+  <text x="48" y="382" class="t11 muted">watch three layers: the floor, the environments, the workloads</text>
+  <text x="714" y="342" class="t11" text-anchor="end">every finding re-enters</text>
+  <text x="714" y="362" class="t11" text-anchor="end">at the front door as an intent;</text>
+  <text x="714" y="382" class="t11" text-anchor="end">code findings go to the software factory</text>
+  <line x1="132" y1="424" x2="132" y2="450" class="ln hi" marker-end="url(#ah5-hi)"></line>
+  <line x1="380" y1="424" x2="380" y2="450" class="ln hi" marker-end="url(#ah5-hi)"></line>
+  <line x1="628" y1="424" x2="628" y2="450" class="ln hi" marker-end="url(#ah5-hi)"></line>
+  <rect x="16" y="452" width="232" height="52" rx="8" class="box"></rect>
+  <text x="32" y="474" class="t12">AI factory</text><text x="32" y="492" class="t11 muted">GPU capacity, inference</text>
+  <rect x="264" y="452" width="232" height="52" rx="8" class="box"></rect>
+  <text x="280" y="474" class="t12">Cloud infrastructure</text><text x="280" y="492" class="t11 muted">accounts, clusters, services</text>
+  <rect x="512" y="452" width="232" height="52" rx="8" class="box"></rect>
+  <text x="528" y="474" class="t12">On-prem infrastructure</text><text x="528" y="492" class="t11 muted">virtual machines, bare metal</text>
+  <rect x="16" y="518" width="728" height="32" rx="8" class="band"></rect>
+  <text x="380" y="539" class="t11 tb" text-anchor="middle">Agents act within the contract and propose changes to it. Engines decide. People decide once.</text>
+</svg></div>
+      <figcaption>D5. The infrastructure factory at work: between the software factory and the infrastructure it runs on, with agents at the front door, in operations, and as the source of proposals that people decide on. <a class="png" href="/assets/img/d5-factory-at-work.png" download>Download PNG</a></figcaption>
+    </figure>
+    <div class="two-col" style="margin-top:2rem">
+      <div>
+        <h3>Where it sits</h3>
+        <p>Between the software factory and every kind of infrastructure: the AI factory's accelerated compute, the cloud and the classic on-prem estate. Coding agents, pipelines and people ask it for environments, and it vends them on whichever terrain the contract names.</p>
+      </div>
+      <div>
+        <h3>What it is built from</h3>
+        <p>A front door over MCP, API and portal, a contract registry, a catalog of owners, policies and defaults, vending lines, inventory held as warm stock, identity, and a meter and evidence store.</p>
+      </div>
+      <div>
+        <h3>What it solves</h3>
+        <p>The ticket between an agent and a place to run its work, which otherwise waits until morning. Owner, cost center and classification arrive with the environment, identity and telemetry are wired before hand-over, and every environment is reclaimed when its lifetime ends.</p>
+      </div>
+      <div>
+        <h3>How agents work on it</h3>
+        <p>Requesting agents state a purpose and name no resources. A resolver agent picks the contract and the policy engine decides. Operations agents place each fault in the right layer and fix it within the contract. When intents keep asking for something no contract offers, an agent proposes the change and a person decides.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="section" id="shift">
   <div class="frame">
@@ -83,27 +176,6 @@
     </div>
     <p class="measure" style="margin-top:1.5rem">Agents now write most new code at Google, Uber and Anthropic, and the pull requests arrive in minutes.<a class="cite" href="/sources/#s4"><sup>4</sup></a><a class="cite" href="/sources/#s6"><sup>6</sup></a><a class="cite" href="/sources/#s5"><sup>5</sup></a> What each one needs next, an environment with an owner, a network position and a budget, still moves through a ticket that a person opens a few times a day. Review time quadrupled and main-branch throughput fell. The gap between code supply and delivery capacity is where the queue forms.</p>
     <p class="note">All three figures are reported by the organization that benefits from them. <a href="/sources/#caveats">Read them as direction, not precision.</a></p>
-  </div>
-</section>
-
-<section class="section" id="model">
-  <div class="frame">
-    <div class="section-head">
-      <p class="eyebrow">Live model</p>
-      <h2>The queue is the thesis.</h2>
-      <p>Two lanes receive the same work at the same rate. The software lane ships at agent speed. The environment lane waits for a ticket.</p>
-    </div>
-    <figure class="demo">
-      <div class="demo-stage">
-        <canvas id="demo-canvas" role="img" aria-label="Animated model: pull requests leave the software factory at agent speed while environment requests pile up behind a ticket gate."></canvas>
-        <div class="demo-counters" aria-live="off">
-          <div><span class="k">Pull requests shipped</span><span class="v"><i class="blue"></i><span id="c-prs">0</span></span></div>
-          <div><span class="k">Waiting for an environment</span><span class="v"><i class="orange"></i><span id="c-wait">0</span></span></div>
-          <div><span class="k">Environments delivered</span><span class="v"><i class="orange"></i><span id="c-env">0</span></span></div>
-        </div>
-      </div>
-      <figcaption>Both lanes receive work at the same rate. The software lane ships at agent speed. The environment lane stops at a gate a person opens a few times a day. <a href="/evidence/#model">See the full model, with the policy-check switch, and the evidence.</a></figcaption>
-    </figure>
   </div>
 </section>
 
@@ -200,55 +272,68 @@
     </div>
     <div class="two-col">
       <div>
-        <p>NVIDIA's AI factory turns power into tokens.<a class="cite" href="/sources/#s48"><sup>48</sup></a> That is infrastructure specialised for accelerated compute, and under that reading it is an infrastructure factory with an unusual product mix.</p>
-        <p>The infrastructure factory produces environments: places to run things that arrive owned, compliant, observable and attributed to a cost center.</p>
+        <p>NVIDIA's AI factory turns power into tokens.<a class="cite" href="/sources/#s48"><sup>48</sup></a> That is infrastructure specialised for accelerated compute: one of three kinds of infrastructure under the infrastructure factory, next to the cloud and the classic on-prem estate.</p>
+        <p>The infrastructure factory sits between the software factory and all three. It produces environments: places to run things that arrive owned, compliant, observable and attributed to a cost center. The contract hides which kind of infrastructure runs underneath.</p>
       </div>
       <div>
         <p>An AI factory in the model sense produces models fit for purpose: sourced, adapted, evaluated, registered and served.</p>
         <p>The two share a floor and nothing else: GPU quotas, inference endpoints, registries, identity, policy, cost, observability and sandboxes. Every shared capability has exactly one owner.</p>
       </div>
     </div>
-    <!-- D3 -->
-    <figure class="fig dg-fig" data-png="d3-shared-floor">
-      <div class="diagram-wrap"><svg class="dg" viewBox="0 0 760 400" role="img" aria-label="Diagram: three overlapping panels. The infrastructure factory produces compliant places to run things, measured by lead time to a compliant environment. The AI factory in the model sense produces models fit for purpose, measured by eval scores, drift and cost per token. The shared floor between them holds GPU capacity and quotas, inference endpoints and the gateway, artifact and model registries, identity, policy and cost, observability and provenance, and agent runtime and sandboxes. Platform engineering builds the shared floor; AI engineering builds the agents.">
+    <!-- D4 -->
+    <figure class="fig dg-fig" data-png="d4-factory-stack">
+      <div class="diagram-wrap"><svg class="dg" viewBox="0 0 760 476" role="img" aria-label="Diagram: four layers. The software factory at the top sends intents down to the infrastructure factory and receives environments with owner and evidence attached. The infrastructure factory in the middle runs one line: intent, resolve, pre-check, vend, attach, hand over, observe. Below it sit three kinds of infrastructure it vends onto: the AI factory in NVIDIA's sense on the left, with GPU capacity, inference and the model gateway and registries; cloud infrastructure in the middle, with accounts, managed clusters and landing zones; and classic on-prem infrastructure on the right, with virtual machines, bare metal, racks and capacity held as inventory. The contract hides which terrain runs.">
   <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 Z"></path></marker>
-    <marker id="ah-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow hi" d="M0,0 L10,5 L0,10 Z"></path></marker>
-  </defs><defs><linearGradient id="floor-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="var(--accent-soft)"></stop><stop offset="1" stop-color="var(--accent2-soft)"></stop></linearGradient></defs>
-  <text x="16" y="22" class="t13">The infrastructure and AI factories share a floor, not a product</text>
-  <rect x="16" y="44" width="280" height="300" rx="8" class="hi"></rect>
-  <text x="32" y="70" class="t13">Infrastructure factory</text>
-  <text x="32" y="88" class="t11 muted">compliant places to run things</text>
-  <text x="32" y="114" class="t11">· tenancy, regions, network zones</text>
-  <text x="32" y="132" class="t11">· clusters, namespaces, environments</text>
-  <text x="32" y="150" class="t11">· approval chains, cost centers</text>
-  <text x="32" y="168" class="t11">· on-prem, sovereign, hyperscaler</text>
-  <text x="32" y="310" class="t11 tb muted">Quality signal</text>
-  <text x="32" y="326" class="t11">lead time to a compliant environment</text>
-  <rect x="464" y="44" width="280" height="300" rx="8" class="hi2"></rect>
-  <text x="520" y="70" class="t13">AI factory, model factory</text>
-  <text x="520" y="88" class="t11 muted">models fit for purpose</text>
-  <text x="520" y="114" class="t11">· sourcing and selection</text>
-  <text x="520" y="132" class="t11">· fine-tuning and adaptation</text>
-  <text x="520" y="150" class="t11">· evaluation and safety</text>
-  <text x="520" y="168" class="t11">· lifecycle, drift, retirement</text>
-  <text x="520" y="310" class="t11 tb muted">Quality signal</text>
-  <text x="520" y="326" class="t11">eval scores, drift, cost per token</text>
-  <rect x="256" y="64" width="248" height="260" rx="8" fill="url(#floor-grad)" stroke="var(--line-strong)" stroke-width="1"></rect>
-  <text x="272" y="90" class="t13">Shared floor</text>
-  <text x="272" y="108" class="t11 muted">capabilities both depend on</text>
-  <text x="272" y="134" class="t11">· GPU capacity and quotas</text>
-  <text x="272" y="152" class="t11">· inference endpoints, gateway</text>
-  <text x="272" y="170" class="t11">· artifact and model registries</text>
-  <text x="272" y="188" class="t11">· identity, policy, cost</text>
-  <text x="272" y="206" class="t11">· observability, provenance</text>
-  <text x="272" y="224" class="t11">· agent runtime, sandboxes</text>
-  <text x="272" y="290" class="t11 tb muted">Quality signal</text>
-  <text x="272" y="306" class="t11">utilization, cost per tenant</text>
-  <rect x="16" y="356" width="728" height="32" rx="8" class="band"></rect>
-  <text x="380" y="377" class="t11 tb" text-anchor="middle">Platform engineering builds the shared floor. AI engineering builds the agents that run the factories.</text>
+    <marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 Z"></path></marker>
+    <marker id="ah4-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow hi" d="M0,0 L10,5 L0,10 Z"></path></marker>
+  </defs>
+  <text x="16" y="22" class="t13">One infrastructure factory between the software factory and every kind of infrastructure</text>
+  <rect x="16" y="40" width="728" height="62" rx="8" class="box"></rect>
+  <text x="32" y="64" class="t13">Software factory</text>
+  <text x="32" y="84" class="t11 muted">working software · plan, build, verify, release, monitor</text>
+  <text x="728" y="64" class="t11 tb muted" text-anchor="end">Quality signal</text>
+  <text x="728" y="84" class="t11" text-anchor="end">cycle time and defect rate</text>
+  <line x1="330" y1="104" x2="330" y2="146" class="ln hi" marker-end="url(#ah4-hi)"></line>
+  <text x="322" y="129" class="t11" text-anchor="end">intents, from humans or agents</text>
+  <line x1="430" y1="146" x2="430" y2="104" class="ln" marker-end="url(#ah4)"></line>
+  <text x="438" y="129" class="t11">environments, with owner and evidence</text>
+  <rect x="16" y="148" width="728" height="98" rx="8" class="hi"></rect>
+  <text x="32" y="172" class="t13">Infrastructure factory</text>
+  <text x="32" y="192" class="t11 muted">one front door, one contract, one policy gate, one evidence store</text>
+  <text x="32" y="222" class="t11">intent → resolve → pre-check → vend → attach → hand over → observe</text>
+  <text x="728" y="172" class="t11 tb muted" text-anchor="end">Quality signal</text>
+  <text x="728" y="192" class="t11" text-anchor="end">lead time to a compliant environment</text>
+  <line x1="132" y1="248" x2="132" y2="284" class="ln hi" marker-end="url(#ah4-hi)"></line>
+  <line x1="380" y1="248" x2="380" y2="284" class="ln hi" marker-end="url(#ah4-hi)"></line>
+  <line x1="628" y1="248" x2="628" y2="284" class="ln hi" marker-end="url(#ah4-hi)"></line>
+  <text x="140" y="271" class="t11 muted">vends</text>
+  <text x="388" y="271" class="t11 muted">vends</text>
+  <text x="636" y="271" class="t11 muted">vends</text>
+  <rect x="16" y="286" width="232" height="138" rx="8" class="hi2"></rect>
+  <text x="32" y="310" class="t13">AI factory</text>
+  <text x="32" y="328" class="t11 muted">NVIDIA's sense: power in, tokens out</text>
+  <text x="32" y="354" class="t11">· GPU capacity and quotas</text>
+  <text x="32" y="372" class="t11">· inference and model gateway</text>
+  <text x="32" y="390" class="t11">· model and artifact registries</text>
+  <text x="32" y="408" class="t11">· agent runtime, sandboxes</text>
+  <rect x="264" y="286" width="232" height="138" rx="8" class="box"></rect>
+  <text x="280" y="310" class="t13">Cloud infrastructure</text>
+  <text x="280" y="328" class="t11 muted">hyperscaler and sovereign cloud</text>
+  <text x="280" y="354" class="t11">· accounts and subscriptions</text>
+  <text x="280" y="372" class="t11">· managed clusters and services</text>
+  <text x="280" y="390" class="t11">· landing zones, account vending</text>
+  <text x="280" y="408" class="t11">· elastic, metered by provider</text>
+  <rect x="512" y="286" width="232" height="138" rx="8" class="box"></rect>
+  <text x="528" y="310" class="t13">On-prem infrastructure</text>
+  <text x="528" y="328" class="t11 muted">classic data centers you run</text>
+  <text x="528" y="354" class="t11">· virtual machines, bare metal</text>
+  <text x="528" y="372" class="t11">· storage, racks, network zones</text>
+  <text x="528" y="390" class="t11">· capacity held as inventory</text>
+  <text x="528" y="408" class="t11">· procurement lead times</text>
+  <rect x="16" y="436" width="728" height="32" rx="8" class="band"></rect>
+  <text x="380" y="457" class="t11 tb" text-anchor="middle">The contract hides which terrain runs. The requester asks for an environment, not a location.</text>
 </svg></div>
-      <figcaption>D3. The infrastructure factory and the AI factory share a floor, not a product. Every capability in the middle has exactly one owner. <a class="png" href="/assets/img/d3-shared-floor.png" download>Download PNG</a></figcaption>
+      <figcaption>D4. The infrastructure factory sits between the software factory and every kind of infrastructure: the AI factory's accelerated compute, the cloud and the classic on-prem estate. <a class="png" href="/assets/img/d4-factory-stack.png" download>Download PNG</a></figcaption>
     </figure>
     <p class="note"><a href="/three-factories/">How the three factories fit together</a></p>
   </div>

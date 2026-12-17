@@ -50,9 +50,9 @@ Seven stations: intent arrives, golden-path contract, a policy pre-check the age
 - [The software factory](https://infrastructure-factory.com/software-factory/): a consensus definition from thirteen sources, its loop, the floor it runs on, the gap, and why it needs an infrastructure factory
 - [The infrastructure factory](https://infrastructure-factory.com/infrastructure-factory/): the definition, components, what it is not, the seven-station line and its loop, the workers, the twelve factors, a checklist, the maturity ladder, where to start
 - [Three factories](https://infrastructure-factory.com/three-factories/): software, AI and infrastructure factories as three products on a shared floor, capabilities and owners, mutual consumption, the glue
+- [Platform engineering](https://infrastructure-factory.com/platform-engineering/): how a well-built internal developer platform becomes an infrastructure factory: agents take the intent in front, agents operate at the back, and agents propose changes to the guardrails but never apply them
 - [Evidence](https://infrastructure-factory.com/evidence/): the full live model, the figures and charts, the four pressures that make this urgent now, the terrain analysis (hyperscaler, virtualization estates, bare metal and edge, sovereign and regulated)
 - [Metrics](https://infrastructure-factory.com/metrics/): six metrics for environments modelled on DORA's four, a Little's law calculator, measure outcomes not tokens
-- [Lineage](https://infrastructure-factory.com/lineage/): the timeline from the 1968 software factory to Kessel Run and Platform One, and prior art that already uses the words
 - [Sources](https://infrastructure-factory.com/sources/): every figure, numbered 1 to 48, with caveats
 - [Presentations](https://infrastructure-factory.com/presentations/): talks about the concept as reveal.js decks, presentable from the browser with speaker notes, each also as a PDF; a machine-readable index is at https://infrastructure-factory.com/presentations/decks.json
 - [About](https://infrastructure-factory.com/about/): status and changelog, how to contribute, how to cite, the mark, diagram downloads

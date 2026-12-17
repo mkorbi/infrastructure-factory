@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From internal developer platform to infrastructure factory</title>
+<meta name="description" content="How a well-built internal developer platform becomes an infrastructure factory: agents take the intent in front, agents operate at the back, and humans keep the guardrails while agents propose improvements.">
+<link rel="canonical" href="https://infrastructure-factory.com/platform-engineering/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Infrastructure Factory">
+<meta property="og:title" content="From internal developer platform to infrastructure factory">
+<meta property="og:description" content="How a well-built internal developer platform becomes an infrastructure factory: agents take the intent in front, agents operate at the back, and humans keep the guardrails while agents propose improvements.">
+<meta property="og:url" content="https://infrastructure-factory.com/platform-engineering/">
+<meta property="og:image" content="https://infrastructure-factory.com/assets/img/og/platform-engineering.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="From internal developer platform to infrastructure factory">
+<meta name="twitter:description" content="How a well-built internal developer platform becomes an infrastructure factory: agents take the intent in front, agents operate at the back, and humans keep the guardrails while agents propose improvements.">
+<meta name="twitter:image" content="https://infrastructure-factory.com/assets/img/og/platform-engineering.png">
+<meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox='0%200%2064%2064'%20xmlns='http://www.w3.org/2000/svg'%20%3E%3Crect%20x='14'%20y='44'%20width='36'%20height='6'%20rx='1.5'%20fill='%23e8541e'%20fill-opacity='1.0'/%3E%3Crect%20x='10'%20y='52'%20width='44'%20height='5'%20rx='1.5'%20fill='%23e8541e'%20fill-opacity='0.7'/%3E%3Crect%20x='6'%20y='59'%20width='52'%20height='4'%20rx='1.5'%20fill='%23e8541e'%20fill-opacity='0.45'/%3E%3Cpath%20d='M42.4,33.4%20A14,14%200%201%201%2042.4,14.6'%20fill='none'%20stroke='%23121b25'%20stroke-width='5.5'%20stroke-linecap='round'/%3E%3Cpolygon%20points='38.2,16.5%2044.7,10.6%2046.6,19.2'%20fill='%23121b25'/%3E%3Crect%20x='16.7'%20y='27.8'%20width='6.4'%20height='6.4'%20rx='1'%20transform='rotate(240%2019.9%2031)'%20fill='%232a78d6'/%3E%3Crect%20x='16.1'%20y='14.9'%20width='6.4'%20height='6.4'%20rx='1'%20transform='rotate(295%2019.3%2018.1)'%20fill='%232a78d6'/%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("infra-factory-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=2c2ef4f2">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,300..800&display=swap"></noscript>
+</head>
+<body data-page="platform-engineering">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="frame">
+    <a class="wordmark" href="/"><svg class="mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="14" y="44" width="36" height="6" rx="1.5" fill="var(--accent)" fill-opacity="1.0"/><rect x="10" y="52" width="44" height="5" rx="1.5" fill="var(--accent)" fill-opacity="0.7"/><rect x="6" y="59" width="52" height="4" rx="1.5" fill="var(--accent)" fill-opacity="0.45"/><path d="M42.4,33.4 A14,14 0 1 1 42.4,14.6" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><polygon points="38.2,16.5 44.7,10.6 46.6,19.2" fill="currentColor"/><rect x="16.7" y="27.8" width="6.4" height="6.4" rx="1" transform="rotate(240 19.9 31)" fill="var(--blue)"/><rect x="16.1" y="14.9" width="6.4" height="6.4" rx="1" transform="rotate(295 19.3 18.1)" fill="var(--blue)"/></svg>Infrastructure Factory</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open the pages menu">
+    <label for="nav-toggle" class="menu-btn" aria-hidden="true">Pages</label>
+    <nav class="nav-links" aria-label="Pages">
+      <ul>
+          <li><a href="/software-factory/">Software factory</a></li>
+          <li><a href="/infrastructure-factory/">Infrastructure factory</a></li>
+          <li><a href="/three-factories/">Three factories</a></li>
+          <li><a href="/platform-engineering/" aria-current="page">Platform engineering</a></li>
+          <li><a href="/evidence/">Evidence</a></li>
+          <li><a href="/metrics/">Metrics</a></li>
+          <li><a href="/sources/">Sources</a></li>
+          <li><a href="/presentations/">Presentations</a></li>
+          <li><a href="/about/">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-btn" href="https://github.com/mkorbi/infrastructure-factory/discussions"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 2.5h8v6h-4l-2.5 2.5v-2.5h-1.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 5.5h1.5v6h-1.5v2.5l-2.5-2.5h-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="label">Discuss</span></a>
+      <a class="nav-btn" href="https://github.com/mkorbi/infrastructure-factory"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="label">GitHub</span></a>
+      <button class="theme-btn" id="theme-btn" type="button">Theme: auto</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<header class="page-head frame">
+  <p class="eyebrow">Platform engineering</p>
+  <h1>From internal developer platform to infrastructure factory</h1>
+  <p class="lede">Platform engineering is the method. A well-built internal developer platform is what it produces: self-service and largely automated. The infrastructure factory is what that platform becomes when agents take the intent at the front, operate at the back, and humans keep the rules.</p>
+</header>
+
+<section class="section" id="method">
+  <div class="frame">
+    <div class="section-head">
+      <p class="eyebrow">The method</p>
+      <h2>Platform engineering is an approach, not a product</h2>
+      <p>The discipline is older than any portal and outlives every tool on the line. It is three things at once.</p>
+    </div>
+    <div class="adds">
+      <div><h3>A method</h3><p>The platform is run as a product: it has customers, a backlog, a roadmap and a service level. Demand is measured, not guessed, and the platform team does not fulfil requests. It builds the thing that does.</p></div>
+      <div><h3>An approach</h3><p>Golden paths over gatekeeping. The right way is made the easy way, decisions are encoded once as defaults and policies, and the people who used to approve each request write the rules instead.</p></div>
+      <div><h3>A set of capabilities</h3><p>Self-service, contracts for what can be requested, policy as code, identity, observability, cost attribution, a catalog of owners. The infrastructure factory needs every one of them and adds nothing that replaces them.</p></div>
+    </div>
+    <p class="measure" style="margin-top:2rem">It was never about building a portal. A portal is one view on the platform, and the factory keeps it as one of its front doors. <a href="/three-factories/#glue">How platform engineering holds the three factories together.</a></p>
+  </div>
+</section>
+
+<section class="section" id="idp">
+  <div class="frame">
+    <div class="section-head">
+      <p class="eyebrow">The starting point</p>
+      <h2>A well-built platform already does most of the work</h2>
+      <p>A good internal developer platform is self-service and largely automated. Requests are fulfilled by code, and the environment arrives in minutes. What is left for people is narrow, but it sits exactly where an agent at 3am gets stuck.</p>
+    </div>
+    <div class="table-wrap stack">
+      <table>
+        <thead><tr><th scope="col">Dimension</th><th scope="col">Well-built internal developer platform</th><th scope="col">Infrastructure factory</th></tr></thead>
+        <tbody>
+          <tr><td>Who asks</td><td data-label="Internal developer platform">Humans, through a portal, a CLI or an API.</td><td data-label="Infrastructure factory" class="inf">Humans and agents, through the same contract.</td></tr>
+          <tr><td>Choosing the option</td><td data-label="Internal developer platform">The requester picks a template and fills in its fields.</td><td data-label="Infrastructure factory" class="inf">The requester states a purpose; a resolver agent picks from the catalog.</td></tr>
+          <tr><td>Fulfilment</td><td data-label="Internal developer platform">Automated.</td><td data-label="Infrastructure factory" class="inf">Automated, unchanged.</td></tr>
+          <tr><td>Day-2 operations</td><td data-label="Internal developer platform">People on call, with runbooks and automation they trigger.</td><td data-label="Infrastructure factory" class="inf">Agents on three layers, within the contract; people at the checkpoints the contract names.</td></tr>
+          <tr><td>Guardrails</td><td data-label="Internal developer platform">Written and changed by the platform team.</td><td data-label="Infrastructure factory" class="inf">Written and changed by the platform team. Agents propose changes and never apply them.</td></tr>
+          <tr><td>How it improves</td><td data-label="Internal developer platform">Surveys, tickets and the team's own judgment.</td><td data-label="Infrastructure factory" class="inf">The same, plus catalog gaps, misrouted incidents and proposals from the agents that run it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note measure">On the <a href="/infrastructure-factory/#ladder">maturity ladder</a>, a well-built platform sits at stage two or three. The rest of this page is the step from there to stage four.</p>
+  </div>
+</section>
+
+<section class="section" id="autonomy">
+  <div class="frame">
+    <div class="section-head">
+      <p class="eyebrow">The step</p>
+      <h2>Three additions make it autonomous</h2>
+      <p>None of them replaces what the platform already has. Each one removes a remaining place where a person is in the path.</p>
+    </div>
+    <ul class="seams">
+      <li><span class="name">Agents in front take the intent</span><span class="detail">A software factory, a pipeline or an operations agent sends the purpose of its work, not a filled-in template. A resolver agent reads the contract registry, the service's catalog record and the inventory, and picks the option and its parameters. What it hands on is an ordinary claim, so the policy pre-check that follows stays deterministic. <a href="/infrastructure-factory/#the-line">The line, station by station.</a></span></li>
+      <li><span class="name">Agents at the end operate and maintain</span><span class="detail">Triage, remediation, rollout, cost and steward agents keep environments and applications healthy on three layers: the floor, the environment and the workload. Fixes arrive as pull requests, the policy engine decides whether they may apply on their own, and findings about application code go back to the software factory. <a href="/infrastructure-factory/#layers">AIOps on three layers.</a></span></li>
+      <li><span class="name">The rules stay with humans</span><span class="detail">Contracts, policies, delegations, budgets and the agents' own permissions are out of the agents' reach. Agents read them, act within them and propose how to improve them. People decide, once, and the decision lives on as code.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="guardrails">
+  <div class="frame">
+    <div class="section-head">
+      <p class="eyebrow">Guardrails</p>
+      <h2>Agents never change the guardrails. They propose.</h2>
+      <p>An autonomous platform is only safe if the agents that run it cannot rewrite what limits them. The separation is enforced by identity and policy, never by an instruction in a prompt.</p>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3>Agents may</h3>
+        <ul>
+          <li>Read every contract, policy and delegation, because a request that knows the rules is fulfillable the first time.</li>
+          <li>Act within them: request, vend, remediate, roll out, throttle and reclaim, each under a short-lived, scoped identity.</li>
+          <li>Propose a change to any rule, as a pull request with evidence attached.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Agents may not</h3>
+        <ul>
+          <li>Merge or apply a change to a contract, a policy, a budget or a delegation.</li>
+          <li>Change their own identity, scope or permissions, or those of another agent.</li>
+          <li>Disable, exempt or bypass a policy, or ask for an exception inside a request.</li>
+          <li>Use the break-glass path. That path is for people, and it is recorded as an intent afterwards.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin-top:2.5rem">How the separation is built</h3>
+    <div class="adds">
+      <div><h3>Rules live apart</h3><p>Contracts, policies and delegations sit in their own repository, with its own owners and a review path that requires a human approval. No agent identity has write access to it.</p></div>
+      <div><h3>The gate checks the agents too</h3><p>The policy engine evaluates every agent action the same way it evaluates a request, and the rule that protects the rule repository is itself a policy no agent can change.</p></div>
+      <div><h3>Everything is evidence</h3><p>Every agent action and every proposal is recorded with the identity that made it. A rule change can always be traced to the person who approved it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="proposals">
+  <div class="frame">
+    <div class="section-head">
+      <p class="eyebrow">Proposals</p>
+      <h2>The agents that run the platform tell you how to improve it</h2>
+      <p>The agents see every request, every denial and every incident. That makes them the best source of evidence for what the rules should say, provided they hand it over as a proposal and not as a change.</p>
+    </div>
+    <ul class="seams">
+      <li><span class="name">Resolver agent</span><span class="detail">Groups intents no catalog option serves and proposes a new option or a new parameter on an existing contract.</span></li>
+      <li><span class="name">Triage agent</span><span class="detail">Sees the same incident return and proposes the change to the contract or the policy that would prevent it, instead of another remediation.</span></li>
+      <li><span class="name">Cost agent</span><span class="detail">Proposes budget defaults and right-sizing rules from the spend it has actually watched.</span></li>
+      <li><span class="name">Any agent</span><span class="detail">When the pre-check keeps refusing the same field, proposes clearer contract wording, because a rising denial rate is usually an unclear contract.</span></li>
+    </ul>
+    <p class="measure" style="margin-top:1.5rem">A proposal is a pull request against the rule repository. It carries the signals that led to it, the environments it would affect, and a dry run of the changed policy against the current estate, so the reviewer sees the effect before deciding. A proposal that widens an agent's own permissions is flagged for a second reviewer. The share of proposals accepted is a measure of how well the agents understand the platform, and the time a proposal waits is a measure of how well the platform team keeps up.</p>
+  </div>
+</section>
+
+<section class="section" id="path">
+  <div class="frame">
+    <div class="section-head">
+      <p class="eyebrow">The path</p>
+      <h2>From platform to factory, in order</h2>
+      <p>Each step keeps everything the previous one built. The order matters: the guardrails are separated before any agent gets to act.</p>
+    </div>
+    <ol class="ladder">
+      <li><span class="stage">1</span><div><h4>Make the contracts machine-readable</h4><p>Turn templates and forms into versioned schemas that say what the requester may choose and what the platform decides. An agent can only ask for what it can read.</p></div></li>
+      <li><span class="stage">2</span><div><h4>Separate the rules from the agents</h4><p>Move contracts, policies and delegations into a repository no agent can write to, and give every agent its own scoped identity. Do this before any agent acts, not after the first incident.</p></div></li>
+      <li><span class="stage">3</span><div><h4>Put a resolver in front of one line</h4><p>Start with ephemeral sandboxes for coding agents: the smallest complete environment and the line with the most agent demand. Measure first-time-right resolution and catalog gaps.</p></div></li>
+      <li><span class="stage">4</span><div><h4>Give operations agents one layer</h4><p>Start at the environment layer, where the contract says what correct looks like. Remediations go out as pull requests; the policy engine decides which may apply on their own. Add the floor and the workload once triage routes reliably.</p></div></li>
+      <li class="pass"><span class="stage">5</span><div><h4>Open the proposal path</h4><p>Let the agents raise rule changes with evidence and a dry run, and review them like any other change. From here, the platform improves from what it runs, and the platform team spends its time on decisions, not on requests.</p></div></li>
+    </ol>
+  </div>
+</section>
+</main>
+<nav class="prevnext" aria-label="Previous and next page">
+  <div class="frame">
+    <a class="prev" href="/three-factories/"><span class="k">Previous</span><span class="t">Three factories</span></a>
+    <a class="next" href="/evidence/"><span class="k">Next</span><span class="t">Evidence</span></a>
+  </div>
+</nav>
+<footer class="site-footer">
+  <div class="frame">
+    <span>Working concept, revised October 2026</span>
+    <span><a href="https://github.com/mkorbi/infrastructure-factory">GitHub</a><span class="sep">·</span><a href="https://github.com/mkorbi/infrastructure-factory/blob/main/LICENSE">Apache-2.0</a><span class="sep">·</span><a href="/about/#diagrams">Diagrams</a></span>
+  </div>
+</footer>
+<div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
+<script src="/assets/site.js?v=5ed9aeb7" defer></script>
+<script data-goatcounter="https://korbi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

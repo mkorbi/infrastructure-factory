@@ -3,6 +3,24 @@
   "site": "https://infrastructure-factory.com",
   "decks": [
     {
+      "slug": "future-of-platform-engineering",
+      "title": "The Future of Platform Engineering",
+      "subtitle": "Can AI reshape developer productivity?",
+      "event": "DevOpsCon Munich",
+      "date": "2026-12-01",
+      "author": "Max Körbächer",
+      "duration": null,
+      "description": "Productivity is a system property: faster code only moves the queue unless the platform keeps up. The maturity ladder from self-service portal to an agentic, self-optimizing platform, the infrastructure factory as a production line, a reference architecture with an MCP front door, and a live demo in three acts, from intent to a self-tuning line. Ends with the trust ladder and the risks the line contains.",
+      "theme": "dark",
+      "draft": false,
+      "slides": 20,
+      "url": "https://infrastructure-factory.com/presentations/future-of-platform-engineering/",
+      "source": "https://github.com/mkorbi/infrastructure-factory/blob/main/presentations/future-of-platform-engineering/slides.md",
+      "pdf": "https://infrastructure-factory.com/presentations/future-of-platform-engineering/future-of-platform-engineering.pdf",
+      "pageHash": "77bf26beb943",
+      "pdfHash": "77bf26beb943"
+    },
+    {
       "slug": "devrel-foundation",
       "title": "The Infrastructure Factory",
       "subtitle": "An MCP front door, a policy gate, and where the agents work",

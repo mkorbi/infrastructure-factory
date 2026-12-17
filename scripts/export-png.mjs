@@ -11,7 +11,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'http://infrastructure-factory.local';
-const PAGES = ['/', '/software-factory/', '/infrastructure-factory/', '/three-factories/', '/evidence/', '/metrics/', '/lineage/', '/sources/', '/presentations/', '/about/'];
+const PAGES = ['/', '/software-factory/', '/infrastructure-factory/', '/three-factories/', '/platform-engineering/', '/evidence/', '/metrics/', '/sources/', '/presentations/', '/about/'];
 // node scripts/export-png.mjs                   everything
 // node scripts/export-png.mjs --og-only /about/ only the title card(s) of the named page(s)
 const ARGS = process.argv.slice(2);

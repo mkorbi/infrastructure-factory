@@ -25,8 +25,7 @@ It is not an AI factory in NVIDIA's sense, not an account vending machine on its
 portal and not an IaC generator. Each of those is at most one part of it.
 
 The page covers the definition in detail, the evidence that the bottleneck moved from code to delivery,
-the symmetry with the software factory, why the hard part is ownership rather than Terraform, the
-lineage from Kessel Run to Platform One, one production line built from open source building blocks,
+the symmetry with the software factory, why the hard part is ownership rather than Terraform, one production line built from open source building blocks,
 why a cloud factory is the easy case, six metrics, and twelve factors.
 
 The site is static: nine pages, one stylesheet, one script. Together they cover:
@@ -35,29 +34,29 @@ The site is static: nine pages, one stylesheet, one script. Together they cover:
 - what a software factory is, from thirteen of its own sources, and why it needs an infrastructure factory
 - what an infrastructure factory is: the definition taken apart, the parts it is made of, what it is not, the line and its loop, a ladder from ticket desk to factory, and a test for whether you have one
 - how the software, AI and infrastructure factories share a floor without sharing a product
+- how a well-built internal developer platform becomes an infrastructure factory, with agents in front and behind and the guardrails kept out of their reach
 - a live two-lane queue model of the thesis
 - the evidence that the bottleneck moved from code to delivery (Google, Uber, Faros AI, CircleCI, GKE)
 - the symmetry between the software factory and the infrastructure factory
 - why the hard part is ownership rather than Terraform, and why it is hard right now
-- the lineage from the 1968 software factory to Kessel Run and Platform One
 - one production line, end to end, built from open source building blocks
 - why a cloud Infrastructure Factory is the easy case: NIST's five cloud characteristics as the yardstick, what changes on the line off the cloud, and four terrains (hyperscaler, virtualization estates, bare metal and edge, sovereign and regulated)
 - six metrics, the DORA equivalents for environments, with a Little's law calculator
 - a short manifesto and the twelve factors of an Infrastructure Factory
-- prior art, the lineage, and the caveats on every figure
-- three diagrams, with PNG exports for slides and articles
+- the caveats on every figure
+- five numbered diagrams (D1 to D5) and three more figures, each with a PNG export for slides and articles
 
 ## Pages
 
 | Route | Job |
 |---|---|
-| `/` | The pitch: definition, the shift in three numbers, the live-model teaser, the three roles of infrastructure, the overlap with NVIDIA's AI factory, the five-line test, where to start |
+| `/` | The pitch: definition, the shift in three numbers, the three roles of infrastructure, the overlap with NVIDIA's AI factory, the five-line test, where to start |
 | `/software-factory/` | What a software factory is (a consensus definition from thirteen sources), its loop, the floor it runs on, the gap, and why it needs an infrastructure factory |
 | `/infrastructure-factory/` | The definition taken apart, components, what it is not, the seven-station line, the loop, the workers, the twelve factors, the checklist, the maturity ladder, where to start |
 | `/three-factories/` | Software, AI and infrastructure factories: three products, the shared floor, capabilities and owners, the glue |
+| `/platform-engineering/` | From internal developer platform to infrastructure factory: the method, the starting point, three additions, guardrails agents cannot change, agent proposals, the path |
 | `/evidence/` | The full live model, the figures and charts, the four pressures, the terrain analysis |
 | `/metrics/` | Six metrics with their software-side counterparts, Little's law, outcomes not tokens |
-| `/lineage/` | The timeline from 1968 to Platform One, and who already uses the words |
 | `/sources/` | Every figure, numbered; caveats |
 | `/presentations/` | Talks as reveal.js decks, presentable from the browser with speaker notes and a timer, each also as a PDF; the keys; how to add a deck |
 | `/about/` | Status and changelog, contribute, cite, diagrams |
